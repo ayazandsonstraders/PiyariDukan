@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Love2Cart</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="0168131461035460/5146168165161.css">
+    
+    <style>
+        .checkout-container input, .checkout-container textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        .checkout-container textarea { height: 100px; resize: vertical; }
+        
+        .order-summary-box {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #eee;
+            margin-top: 20px;
+        }
+        .summary-line {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 1.05rem;
+        }
+        .summary-total {
+            border-top: 2px solid #ddd;
+            padding-top: 15px;
+            font-weight: bold;
+            font-size: 1.3rem;
+            color: #d32f2f;
+        }
+        #placeOrderBtn {
+            width: 100%;
+            padding: 15px;
+            background: #25D366; /* WhatsApp Green */
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        #placeOrderBtn:hover { background: #128C7E; }
+    </style>
+</head>
+
+<body>
+
+<!-- ======================
+     HEADER
+====================== -->
+<header class="header">
+    <div class="logo">
+        <h2>Love2Cart</h2>
+    </div>
+    <div class="nav-icons">
+        <a href="index.html">🏠 Home</a>
+        <a href="cart.html">🛒 Cart</a>
+    </div>
+</header>
+
+<!-- ======================
+     CHECKOUT TITLE
+====================== -->
+<section class="checkout-header">
+    <h2>Checkout Details</h2>
+</section>
+
+<!-- ======================
+     CUSTOMER FORM
+====================== -->
+<section class="checkout-container" style="padding: 20px;">
+    <h3>👤 Delivery Information</h3>
+    <input type="text" id="customerName" placeholder="Full Name (e.g. Ali Ahmed)">
+    <input type="text" id="customerPhone" placeholder="WhatsApp Number (e.g. 03001234567)">
+    <input type="text" id="customerCity" placeholder="City (e.g. Lahore)">
+    <textarea id="customerAddress" placeholder="Complete Home Address (House No, Street, Area)"></textarea>
+</section>
+
+<!-- ======================
+     ORDER SUMMARY
+====================== -->
+<section class="order-summary" style="padding: 0 20px;">
+    <h3>📋 Order Summary</h3>
+    
+    <div id="orderItems" style="margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px;">
+        <!-- Items will load from JS -->
+    </div>
+
+    <div class="order-summary-box">
+        <div class="summary-line">
+            <span>Subtotal:</span>
+            <span id="cartSubtotal">Rs. 0</span>
+        </div>
+        <div class="summary-line">
+            <span>Shipping:</span>
+            <span id="shippingDisplay">Rs. 0</span>
+        </div>
+        <div class="summary-line summary-total">
+            <span>Total Payable:</span>
+            <span>Rs. <span id="finalTotal">0</span></span>
+        </div>
+    </div>
+</section>
+
+<!-- ======================
+     PLACE ORDER BUTTON
+====================== -->
+<section class="checkout-action" style="padding: 30px 20px;">
+    <button id="placeOrderBtn">📲 Place Order via WhatsApp</button>
+</section>
+
+<!-- ======================
+     FOOTER
+====================== -->
+<footer class="footer">
+    <p>© 2026 PiyariDukan. All Rights Reserved.</p>
+</footer>
+
+<!-- Firebase Compatibility SDKs -->
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-database-compat.js"></script>
+
+<!-- JS FILES -->
+<!-- admin.js is needed for Firebase Config -->
+<script src="065168165035160351/admin.js"></script> 
+<script src="065168165035160351/cart.js"></script>
+<script src="065168165035160351/app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - Love2Cart</title>
+    <link rel="stylesheet" href="0168131461035460/5146168165161.css">
+  
+</head>
+
+<body>
+
+<header class="header">
+    <div class="logo">
+        <h2 style="color: orange;">Love2Cart</h2>
+    </div>
+    <div class="nav-icons">
+        <a href="index.html">🏠 Home</a>
+        <a href="cart.html">🛒 Cart (<span class="cart-count">0</span>)</a>
+    </div>
+</header>
+
+<div class="back-btn" style="padding: 10px;">
+    <button onclick="history.back()" style="cursor:pointer; padding: 5px 15px;">⬅ Go Back</button>
+</div>
+
+<div class="container">
+    <div class="left">
+        <img id="productImage" alt="Product Image">
+        
+        <!-- یہاں مزید تصاویر (Thumbnails) نظر آئیں گی -->
+        <div id="thumbnailContainer"></div>
+        
+        <div id="thumbnailList"></div>
+    </div>
+
+    <div class="right">
+        <p id="productName" class="product-name">Loading...</p>
+        <p id="productPrice" style="font-size: 1.5rem; color: #d32f2f; font-weight: bold;"></p>
+
+        <!-- رنگوں کا سیکشن اپ ڈیٹ کر دیا گیا ہے -->
+        <div class="product-color">
+            <h4 style="margin-bottom: 5px;">Available Colors:</h4>
+            <div id="productColorWrapper" class="color-wrapper">
+                <!-- یہاں جاوا اسکرپٹ کے ذریعے رنگ نظر آئیں گے -->
+                <p id="productColor">Loading colors...</p>
+            </div>
+        </div>
+        
+        <h4 style="margin-top: 20px;">Select Size / Option</h4>
+        <div id="sizes" class="size-options"></div>
+
+        <div class="product-actions" style="margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap;">
+            <button id="addToCartBtn" class="btn-direct">🛒 Add to Cart</button>
+            <button id="buyNowBtn" class="btn-wa">⚡ Buy Now</button>
+            <button id="whatsappBtn" class="btn-wa" style="background-color: #25D366;">📲 WhatsApp Order</button>
+        </div>
+    </div>
+</div>
+
+<!-- ریلیٹڈ پروڈکٹس کا سیکشن -->
+<div class="related-section">
+    <h2>Related Products</h2>
+    <div id="relatedProducts" class="products">
+        <!-- یہاں ڈیٹا لوڈ ہوگا -->
+    </div>
+</div>
+
+<footer class="footer" style="text-align: center; padding: 20px; background: #f4f4f4; margin-top: 50px;">
+    <p>© 2026 PiyariDukan. All Rights Reserved.</p>
+</footer>
+
+<!-- Firebase SDKs -->
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-database-compat.js"></script>
+
+<!-- Scripts -->
+<script src="065168165035160351/app.js"></script>
+
+<script>
+    // رنگوں کو ہینڈل کرنے کا فنکشن
+    window.displayProductColors = function(colorData) {
+        const wrapper = document.getElementById("productColorWrapper");
+        if (!wrapper) return;
+        wrapper.innerHTML = ""; // پرانا ٹیکسٹ صاف کریں
+
+        if (!colorData || colorData === "Default" || colorData === "N/A") {
+            wrapper.innerHTML = "<p>Standard Color</p>";
+            return;
+        }
+
+        // اگر رنگ کوما کے ساتھ لکھے گئے ہیں تو لسٹ بنائیں
+        const colors = Array.isArray(colorData) ? colorData : colorData.split(",").map(c => c.trim());
+
+        colors.forEach((clr, index) => {
+            const dot = document.createElement("div");
+            dot.className = "color-dot";
+            dot.style.backgroundColor = clr.toLowerCase();
+            dot.title = clr; // ماؤس اوپر لانے پر نام دکھائے گا
+            
+            // رنگ منتخب کرنے کا لاجک
+            dot.onclick = function() {
+                document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
+                dot.classList.add('active');
+                console.log("Selected Color:", clr);
+            };
+
+            // پہلے رنگ کو خود بخود ایکٹیو کریں
+            if(index === 0) dot.classList.add('active');
+
+            wrapper.appendChild(dot);
+        });
+    };
+
+    document.addEventListener("DOMContentLoaded", function() {
+        if (typeof window.loadProductDetails === "function") {
+            // پروڈکٹ لوڈ ہونے کا انتظار کریں
+            window.loadProductDetails();
+            
+            // ایک چھوٹا سا وقفہ تاکہ ڈیٹا فائر بیس سے آ جائے
+            setTimeout(() => {
+                const colorElement = document.getElementById("productColor");
+                if (colorElement) {
+                    const rawColor = colorElement.innerText;
+                    window.displayProductColors(rawColor);
+                }
+            }, 1500); 
+        }
+    });
+</script>
+
+</body>
+</html>

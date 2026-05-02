@@ -1,0 +1,17 @@
+/store
+│
+├── index.html
+├── category.html
+├── product.html
+├── cart.html
+├── checkout.html
+│
+├── admin.html
+├── add-product.html
+├── edit-product.html
+│
+├── css/style.css
+│
+├── js/app.js
+├── js/cart.js
+├── js/admin.js

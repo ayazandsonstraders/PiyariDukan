@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Product | Love2Cart Admin</title>
+    <link rel="stylesheet" href="0168131461035460/5146168165161.css">
+    <style>
+        /* فارم کو کالمز میں تقسیم کرنے کے لیے کسٹم سٹائل */
+        .edit-form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* دو برابر کالمز */
+            gap: 20px;
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .full-width {
+            grid-column: 1 / -1; /* یہ باکس پوری لائن لے گا */
+        }
+
+        /* ملٹی پل امیج سیکشن */
+        .image-upload-wrapper {
+            grid-column: 1 / -1;
+            background: #fff;
+            padding: 20px;
+            border: 2px dashed #28a745;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        #imgPreviewContainer {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+
+        .preview-wrapper {
+            position: relative;
+            width: 100px;
+            height: 100px;
+        }
+
+        .preview-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+
+        /* ڈیلیٹ بٹن کا اسٹائل */
+        .delete-img-btn {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: red;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        /* بڑے اور ری سائز ایبل ٹیکسٹ ایریا */
+        .large-input {
+            width: 100%;
+            min-height: 100px;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .form-group label {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .update-btn {
+            grid-column: 1 / -1;
+            padding: 15px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .update-btn:hover {
+            background: #218838;
+        }
+
+        #uploadStatus {
+            font-size: 0.9rem;
+            color: #28a745;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            .edit-form-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="logo"><h2>Edit Product</h2></div>
+    <div class="nav-icons"><a href="admin.html">⬅ Back</a></div>
+</header>
+
+<section>
+    <form id="editProductForm" class="edit-form-grid">
+        
+        <!-- ملٹی پل امیج اپ لوڈ سیکشن -->
+        <div class="image-upload-wrapper">
+            <label style="display: block; margin-bottom: 10px; font-weight: bold;">
+                📸 Manage Product Images
+            </label>
+            
+            <!-- یہاں پرانی تصاویر ڈیلیٹ آپشن کے ساتھ نظر آئیں گی -->
+            <div id="imgPreviewContainer">
+                <p style="color: #999;">Loading images...</p>
+            </div>
+
+            <hr style="margin: 20px 0; border: 0; border-top: 1px solid #eee;">
+            
+            <label style="display: block; margin-bottom: 10px; font-weight: bold; color: #28a745;">
+                ➕ Add New Images
+            </label>
+            <input type="file" id="editImageFiles" accept="image/*" multiple>
+            
+            <p id="uploadStatus"></p>
+        </div>
+
+        <!-- کالم 1 -->
+        <div class="form-group">
+            <label>Product Name</label>
+            <input type="text" id="editName" required>
+        </div>
+
+        <div class="form-group">
+            <label>Price (Rs.)</label>
+            <input type="number" id="editPrice" required>
+        </div>
+
+        <!-- کالم 2 -->
+        <div class="form-group">
+            <label>Premium Price</label>
+            <input type="number" id="editPremium">
+        </div>
+
+        <div class="form-group">
+            <label>Color</label>
+            <input type="text" id="editColor">
+        </div>
+
+        <!-- بڑے باکسز -->
+        <div class="form-group full-width">
+            <label>Category</label>
+            <textarea id="editCategory" class="large-input" placeholder="Enter Category..."></textarea>
+        </div>
+
+        <div class="form-group full-width">
+            <label>Image URLs (Manual Backup - One URL per line)</label>
+            <textarea id="editImages" class="large-input" placeholder="Image URLs will appear here automatically after upload..."></textarea>
+        </div>
+
+        <div class="form-group full-width">
+            <label>Sizes (Comma separated)</label>
+            <input type="text" id="editSizes" placeholder="32, 34, 36...">
+        </div>
+
+        <button type="submit" id="saveBtn" class="update-btn">💾 Save Changes</button>
+
+    </form>
+</section>
+
+<!-- Firebase SDKs -->
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-storage-compat.js"></script>
+
+<!-- آپ کی اپنی فائلیں -->
+<script src="065168165035160351/admin.js"></script>
+
+<script>
+    // یہ فنکشن اب admin.js کے ساتھ مل کر کام کرے گا
+    // جیسے ہی فائلز سلیکٹ ہوں، یہ عارضی پری ویو دکھائے گا
+    document.getElementById('editImageFiles').addEventListener('change', function(e) {
+        const files = e.target.files;
+        const status = document.getElementById('uploadStatus');
+        
+        if (files.length > 0) {
+            status.innerText = `✨ ${files.length} new images selected and ready to upload on Save.`;
+        } else {
+            status.innerText = "";
+        }
+    });
+</script>
+
+</body>
+</html>

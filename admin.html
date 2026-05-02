@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - PiyariDukan</title>
+    <!-- CSS کا پاتھ آپ کے فولڈر کے مطابق -->
+    <link rel="stylesheet" href="0168131461035460/5146168165161.css">
+    <style>
+        .banner-preview-wrapper {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+            padding: 10px;
+            background: #f9f9f9;
+            border-radius: 5px;
+        }
+        /* نئے فارم کے لیے اسٹائل */
+        .admin-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-top: 20px;
+            border: 1px solid #ddd;
+        }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;
+        }
+        .submit-btn {
+            background: #4CAF50; color: white; border: none; padding: 12px 20px;
+            cursor: pointer; border-radius: 5px; font-weight: bold; width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="logo">
+            <h2 style="color: orange;">PiyariDukan <span style="color: white; font-size: 14px;">Admin Panel</span></h2>
+        </div>
+        <div class="nav-icons">
+            <a href="index.html" target="_blank">View Website</a>
+            <button class="logout-btn" onclick="logoutAdmin()">Logout</button>
+        </div>
+    </div>
+
+    <!-- نیویگیشن مینیو -->
+    <div class="admin-actions" style="background: #f4f4f4; padding: 20px; display: flex; gap: 10px; justify-content: center;">
+        <button onclick="window.location.href='admin-products.html'" style="background: #4CAF50;">📦 Manage Products</button>
+        <button onclick="window.location.href='admin-orders.html'" style="background: #2196F3;">🛒 View Orders</button>
+    </div>
+
+    <div class="container" style="max-width: 900px; margin: auto; padding: 10px;">
+        
+        <!-- ✅ نئی پروڈکٹ شامل کرنے کا فارم -->
+        <div class="admin-card">
+            <h3>نیا پروڈکٹ شامل کریں</h3>
+            <form id="addProductForm">
+                <div class="form-group">
+                    <label>پروڈکٹ کا نام</label>
+                    <input type="text" id="productName" placeholder="مثلاً: Men's Cotton T-Shirt" required>
+                </div>
+                <div class="form-group" style="display: flex; gap: 10px;">
+                    <div style="flex: 1;">
+                        <label>قیمت (Rs)</label>
+                        <input type="number" id="productPrice" placeholder="1500" required>
+                    </div>
+                    <div style="flex: 1;">
+                        <label>ڈسکاؤنٹ قیمت (اختیاری)</label>
+                        <input type="number" id="productPremium" placeholder="1200">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>کیٹیگری منتخب کریں</label>
+                    <select id="productCategory" required>
+                        <option value="T-Shirts">T-Shirts</option>
+                        <option value="Pants">Pants</option>
+                        <option value="Shoes">Shoes</option>
+                        <option value="Accessories">Accessories</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>رنگ (Color)</label>
+                    <input type="text" id="productColor" placeholder="Black, Blue, White">
+                </div>
+                <div class="form-group">
+                    <label>سائز (Sizes - کوما لگا کر لکھیں)</label>
+                    <input type="text" id="productSizes" placeholder="S, M, L, XL">
+                </div>
+                <div class="form-group">
+                    <label>پروڈکٹ کی تصاویر منتخب کریں</label>
+                    <input type="file" id="productImagesFile" multiple accept="image/*" required>
+                </div>
+                <button type="submit" class="submit-btn">پروڈکٹ سیو کریں</button>
+                <div id="uploadProgress" style="margin-top: 10px; font-weight: bold; color: blue;"></div>
+            </form>
+        </div>
+
+        <!-- بینر اپ لوڈ سیکشن -->
+        <div class="banner-upload-section" style="padding: 20px; border: 1px solid #ddd; border-radius: 8px; margin-top: 20px; background: white;">
+            <h3>ہوم پیج بینرز اپ لوڈ کریں</h3>
+            
+            <!-- موجودہ بینرز یہاں نظر آئیں گے -->
+            <div id="bannerPreviewContainer" class="banner-preview-wrapper">
+                <p style='color: #999; font-size: 12px;'>لوڈ ہو رہا ہے...</p>
+            </div>
+            <hr>
+            
+            <!-- یہ فائل سلیکٹر ہے -->
+            <input type="file" id="bannerFiles" multiple accept="image/*" style="margin-bottom: 10px; display: block; margin-top: 10px;">
+            
+            <!-- اپ لوڈ بٹن -->
+            <button id="uploadBtn" onclick="uploadBanners()" style="background: #ff9800; color: white; border: none; padding: 10px 20px; cursor: pointer; border-radius: 5px; font-weight: bold;">
+                Upload Banners
+            </button>
+
+            <!-- پروگریس یہاں نظر آئے گی -->
+            <div id="uploadProgressBanner" style="margin-top: 15px;"></div>
+        </div>
+
+        <!-- شپنگ سیٹنگز سیکشن -->
+        <div class="shipping-config" style="margin-top: 30px; padding: 20px; border: 1px solid #ddd; border-radius: 8px; background: white;">
+            <div>
+                <h4 style="margin:0;">Free Shipping Limit (Rs)</h4>
+                <small>کتنی رقم پر ڈیلیوری فری ہوگی؟</small>
+            </div>
+            <div style="margin-top: 10px;">
+                <input type="number" id="freeShippingLimitInput" placeholder="مثلاً: 3000" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+                <button class="save-btn" onclick="saveShippingSettings()" style="padding: 8px 15px; cursor: pointer; background: #2196F3; color: white; border: none; border-radius: 4px;">Save Change</button>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer" style="text-align: center; padding: 20px; background: #333; color: white; margin-top: 40px;">
+        <p>&copy; 2026 PiyariDukan - Admin Portal | Managed by Ayaz & Sons</p>
+    </div>
+
+    <!-- Firebase & Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-storage.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    
+    <!-- اپنی اسکرپٹ فائل -->
+    <script src="065168165035160351/admin.js"></script>
+
+    <!-- بینر پریویو دکھانے کے لیے اسکرپٹ -->
+    <script>
+        window.addEventListener('load', function() {
+            const previewContainer = document.getElementById('bannerPreviewContainer');
+            
+            firebase.database().ref('settings/mainSlider').on('value', (snapshot) => {
+                const images = snapshot.val();
+                previewContainer.innerHTML = "";
+                
+                if (images && Array.isArray(images)) {
+                    images.forEach((url, index) => {
+                        const div = document.createElement('div');
+                        div.style = "position: relative; border: 2px solid #ddd; border-radius: 5px; overflow: hidden; width: 120px; height: 80px; background: white;";
+                        div.innerHTML = `
+                            <img src="${url}" style="width: 100%; height: 100%; object-fit: cover;">
+                            <button onclick="deleteSingleBanner(${index})" style="position: absolute; top: 0; right: 0; background: rgba(255,0,0,0.8); color: white; border: none; cursor: pointer; padding: 2px 6px; font-size: 12px; font-weight: bold;">×</button>
+                        `;
+                        previewContainer.appendChild(div);
+                    });
+                } else {
+                    previewContainer.innerHTML = "<p style='color: #999; font-size: 12px;'>کوئی بینر موجود نہیں ہے۔</p>";
+                }
+            });
+        });
+
+        function deleteSingleBanner(index) {
+            if(confirm("کیا آپ یہ تصویر ڈیلیٹ کرنا چاہتے ہیں؟")) {
+                const ref = firebase.database().ref('settings/mainSlider');
+                ref.once('value').then(snapshot => {
+                    let images = snapshot.val() || [];
+                    images.splice(index, 1);
+                    ref.set(images).then(() => {
+                        alert("تصویر حذف کر دی گئی!");
+                    }).catch(err => alert("Error: " + err.message));
+                });
+            }
+        }
+    </script>
+</body>
+</html>

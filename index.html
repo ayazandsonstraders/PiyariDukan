@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PiyariDukan - Online Store</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="0168131461035460/5146168165161.css">
+</head>
+
+<body>
+
+<!-- ======================
+     HEADER
+====================== -->
+<header class="header">
+    <div class="logo">
+        <h2>PiyariDukan</h2>
+    </div>
+
+        <!-- سرچ بار کی مثال -->
+    <div class="search-container" style="text-align: center; padding: 20px;">
+        <input type="text" id="searchInput" onkeyup="searchProducts()" placeholder=Search your product....">
+    </div>
+
+    
+
+    <div class="nav-icons">
+        <!-- کارٹ لنک -->
+        <a href="cart.html">🛒 Cart (<span id="cartCount">0</span>)</a>
+        
+        <!-- کسٹمر پروفائل لنک (صرف لاگ ان کسٹمر کو نظر آئے گا) -->
+        <a href="profile.html" id="userProfileLink" style="display: none; margin-left: 10px; font-weight: bold; color: #2ecc71; text-decoration: none;"></a>
+
+        <!-- ایڈمن پینل بٹن (صرف ایڈمن لاگ ان ہونے پر نظر آئے گا) -->
+        <a href="admin.html" id="adminOnlyButton" style="display: none; background: #ff4757; color: white; padding: 5px 10px; border-radius: 5px; font-weight: bold; text-decoration: none;">⚙ Admin Panel</a>
+        
+        <!-- لاگ ان لنک -->
+        <a href="login.html" id="adminLoginLink" style="font-size: 0.9rem; margin-left: 10px; color: #888; text-decoration: none;">Admin Login</a>
+    </div>
+</header>
+
+
+<div class="slider-container" style="width: 100%; overflow: hidden; position: relative; height: 350px; background: #eee;">
+    <div id="mainSlider" style="display: flex; transition: transform 0.5s ease-in-out; height: 100%;">
+        <!-- یہاں تصاویر خود بخود آئیں گی -->
+    </div>
+</div>
+
+<!-- ======================
+     CATEGORY SECTION
+====================== -->
+<section class="categories" id="categories">
+    <!-- Categories loaded from JS -->
+</section>
+
+
+<!-- ======================
+     PRODUCTS SECTION
+====================== -->
+<section>
+    <h2 class="section-title">All Products</h2>
+
+    <div class="products" id="productList">
+        <!-- Products will load here -->
+    </div>
+
+    <div class="load-more-div" style="text-align: center; margin: 20px 0;">
+        <button id="loadMoreBtn">Load More</button>
+    </div>
+</section>
+
+
+<!-- ======================
+     FOOTER
+====================== -->
+<footer class="footer">
+    <div style="text-align: center; padding: 20px;">
+        <p>© 2026 PiyariDukan. All Rights Reserved.</p>
+        <p>WhatsApp: +923246778474</p>
+    </div>
+</footer>
+
+<!-- Firebase Compatibility SDKs -->
+<!-- Firebase App (پہلے سے موجود ہوگی) -->
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<!-- Firebase Database (پہلے سے موجود ہوگی) -->
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+<!-- یہ والی لائن لازمی چیک کریں (Storage کے لیے) -->
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-storage.js"></script>
+<!-- Firebase Auth (لاگ ان کے لیے) -->
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+
+<!-- JS FILES -->
+<script src="065168165035160351/app.js"></script>
+<script src="065168165035160351/cart.js"></script>
+
+</body>
+</html>

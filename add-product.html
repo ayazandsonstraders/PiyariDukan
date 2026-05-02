@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add Product | Love2Cart</title>
+
+<!-- CSS -->
+<link rel="stylesheet" href="0168131461035460/5146168165161.css">
+
+<style>
+    /* فارم کا جدید لے آؤٹ */
+    .form-container {
+        max-width: 900px;
+        margin: 30px auto;
+        padding: 25px;
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .form-container h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #333;
+        border-bottom: 2px solid #eee;
+        padding-bottom: 10px;
+    }
+
+    /* دو کائلمز گرڈ */
+    .add-form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .form-group label {
+        font-weight: bold;
+        color: #555;
+        font-size: 0.9rem;
+    }
+
+    .form-group input, 
+    .form-group textarea {
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+    }
+
+    .form-group input:focus, 
+    .form-group textarea:focus {
+        border-color: #2196F3;
+        box-shadow: 0 0 8px rgba(33, 150, 243, 0.2);
+        outline: none;
+    }
+
+    /* امیج پری ویو اسٹائل (ملٹی پل امیجز کے لیے اپ گریڈڈ) */
+    .image-upload-section {
+        grid-column: 1 / -1;
+        background: #f9f9f9;
+        padding: 15px;
+        border: 2px dashed #2196F3; /* رنگ تبدیل کر دیا تاکہ نمایاں رہے */
+        border-radius: 8px;
+        text-align: center;
+    }
+
+    #imgPreviewContainer {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 15px;
+        justify-content: center;
+    }
+
+    .preview-box {
+        width: 110px;
+        height: 110px;
+        border-radius: 8px;
+        object-fit: cover;
+        border: 2px solid #fff;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        transition: transform 0.2s;
+    }
+
+    .preview-box:hover {
+        transform: scale(1.05);
+    }
+
+    /* فل وڈتھ باکسز */
+    .full-width {
+        grid-column: 1 / -1;
+    }
+
+    .large-input {
+        min-height: 100px;
+        resize: vertical;
+        font-family: inherit;
+    }
+
+    /* ایڈ بٹن */
+    .submit-btn {
+        grid-column: 1 / -1;
+        background: #2196F3;
+        color: white;
+        padding: 15px;
+        border: none;
+        border-radius: 6px;
+        font-size: 1.1rem;
+        font-weight: bold;
+        cursor: pointer;
+        margin-top: 10px;
+        transition: background 0.3s;
+    }
+
+    .submit-btn:disabled {
+        background: #ccc;
+        cursor: not-allowed;
+    }
+
+    .submit-btn:hover:not(:disabled) {
+        background: #1976D2;
+    }
+
+    #uploadStatus {
+        font-weight: bold;
+        margin-top: 10px;
+    }
+
+    @media (max-width: 600px) {
+        .add-form-grid { grid-template-columns: 1fr; }
+    }
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="logo">
+        <h2>Add Product</h2>
+    </div>
+    <div class="nav-icons">
+        <a href="admin.html">⬅ Back to Dashboard</a>
+    </div>
+</header>
+
+<section class="form-container">
+    <h2>Add New Product</h2>
+
+    <form id="addProductForm" class="add-form-grid">
+
+        <!-- کالم 1 -->
+        <div class="form-group">
+            <label>Product Name</label>
+            <input type="text" id="productName" placeholder="Enter product name" required>
+        </div>
+
+        <div class="form-group">
+            <label>Regular Price (Rs.)</label>
+            <input type="number" id="productPrice" placeholder="699" required>
+        </div>
+
+        <!-- کالم 2 -->
+        <div class="form-group">
+            <label>Premium Price (Optional)</label>
+            <input type="number" id="productPremium" placeholder="899">
+        </div>
+
+        <div class="form-group">
+            <label>Color</label>
+            <input type="text" id="productColor" placeholder="Skin, Black, Red">
+        </div>
+
+        <!-- امیج اپ لوڈ سیکشن (Multiple تصاویر کے لیے) -->
+        <div class="form-group image-upload-section">
+            <label style="cursor: pointer; display: block;">
+                📸 <strong>Upload Product Images</strong> (Select Multiple)<br>
+                <span style="font-size: 0.8rem; color: #666;">Click to browse or drag and drop</span>
+                <input type="file" id="imageFileInput" accept="image/*" multiple style="display: block; margin: 10px auto;">
+            </label>
+            
+            <div id="imgPreviewContainer"></div>
+            <p id="uploadStatus" style="font-size: 0.9rem; color: #2196F3;"></p>
+        </div>
+
+        <!-- بڑے باکسز -->
+        <div class="form-group full-width">
+            <label>Category</label>
+            <textarea id="productCategory" class="large-input" placeholder="Enter category name..." required></textarea>
+        </div>
+
+        <div class="form-group full-width">
+            <label>Manual Image URLs (Backup - One per line)</label>
+            <textarea id="productImages" class="large-input" placeholder="Alternatively, paste image links here..."></textarea>
+        </div>
+
+        <div class="form-group full-width">
+            <label>Available Sizes (Comma separated)</label>
+            <input type="text" id="productSizes" placeholder="32, 34, 36, 38, 40">
+        </div>
+
+        <button type="submit" id="btnSubmit" class="submit-btn">➕ Add Product to Cloud</button>
+
+    </form>
+</section>
+
+<footer class="footer">
+    <p>© 2026 PiyariDukan Admin</p>
+</footer>
+
+<!-- Firebase SDKs -->
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-storage-compat.js"></script>
+
+<!-- JS FILES -->
+<script src="065168165035160351/admin.js"></script>
+
+<script>
+    // ملٹی پل امیج پری ویو لاجک
+    document.getElementById('imageFileInput').addEventListener('change', function(e) {
+        const files = e.target.files;
+        const previewContainer = document.getElementById('imgPreviewContainer');
+        const statusText = document.getElementById('uploadStatus');
+        
+        previewContainer.innerHTML = ''; // پچھلا پری ویو صاف کریں
+
+        if (files.length > 0) {
+            statusText.innerText = `${files.length} images selected. Ready to upload.`;
+            
+            Array.from(files).forEach(file => {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    const img = document.createElement('img');
+                    img.src = event.target.result;
+                    img.classList.add('preview-box');
+                    previewContainer.appendChild(img);
+                }
+                reader.readAsDataURL(file);
+            });
+        } else {
+            statusText.innerText = "";
+        }
+    });
+</script>
+
+</body>
+</html>

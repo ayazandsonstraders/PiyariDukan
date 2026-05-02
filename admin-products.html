@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Products - PiyariDukan</title>
+    <link rel="stylesheet" href="0168131461035460/5146168165161.css">
+</head>
+<body>
+
+    <div class="header">
+        <div class="logo">
+            <h2 style="color: orange;">PiyariDukan <span style="color: white; font-size: 14px;">Products</span></h2>
+        </div>
+        <div class="nav-icons">
+            <a href="admin.html">Back to Dashboard</a>
+            <button class="logout-btn" onclick="logoutAdmin()">Logout</button>
+        </div>
+    </div>
+
+    <!-- نیویگیشن مینیو -->
+    <div class="admin-actions" style="background: #f4f4f4; padding: 20px; display: flex; gap: 10px; justify-content: center;">
+        <button onclick="window.location.href='admin.html'" style="background: #4CAF50;">Main Dashboard</button>
+        <button onclick="window.location.href='admin-orders.html'" style="background: #2196F3;">🛒 View Orders</button>
+
+    </div>
+
+    <div class="admin-actions" style="text-align: center; padding: 20px;">
+        <button onclick="window.location.href='add-product.html'" style="background: orange; color: white;">+ Add New Product</button>
+    </div>
+
+    <div class="admin-table">
+        <h3>تمام پروڈکٹس</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Image</th>
+                    <th>Product Name</th>
+                    <th>Price</th>
+                    <th>Category</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="adminProductList">
+                <tr><td colspan="6" style="text-align:center; padding:20px;">Loading Products...</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Firebase Core (لازمی ہے) -->
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+
+<!-- Firebase Database (ڈیٹا کے لیے) -->
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+<!-- Firebase Storage (یہ فائل آپ کے پاس مسنگ ہے، اسے شامل کریں) -->
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-storage.js"></script>
+
+<!-- Firebase Auth (لاگ ان کے لیے) -->
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+
+<!-- آپ کی اپنی ایڈمن فائل -->
+<script src="065168165035160351/admin.js"></script>
+</body>
+</html>

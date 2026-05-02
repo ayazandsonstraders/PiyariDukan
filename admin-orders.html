@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Orders - PiyariDukan</title>
+    <link rel="stylesheet" href="0168131461035460/5146168165161.css">
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f2f5; margin: 0; }
+        .header { background: #333; color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; }
+        .status-badge { padding: 5px 10px; border-radius: 20px; font-weight: bold; font-size: 11px; text-transform: uppercase; }
+        .pending { background-color: #fff3cd; color: #856404; border: 1px solid #ffeeba; }
+        .completed { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .action-btn { cursor: pointer; padding: 6px 12px; border: none; border-radius: 4px; color: white; font-size: 12px; transition: 0.3s; }
+        .btn-complete { background-color: #28a745; }
+        .btn-complete:hover { background-color: #218838; }
+        .btn-delete { background-color: #dc3545; }
+        .btn-delete:hover { background-color: #c82333; }
+        
+        .admin-table-container { margin: 20px; padding: 20px; background: white; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; min-width: 800px; }
+        th { background-color: #f8f9fa; color: #333; font-weight: 600; padding: 15px; border-bottom: 2px solid #dee2e6; text-align: center; }
+        td { padding: 12px; border-bottom: 1px solid #eee; text-align: center; vertical-align: middle; }
+        
+        .pay-method { font-size: 12px; font-weight: bold; color: #007bff; background: #e7f1ff; padding: 3px 8px; border-radius: 4px; display: inline-block; }
+        .customer-info { text-align: right; line-height: 1.4; }
+        .order-id { color: #666; font-family: monospace; font-size: 12px; }
+        .logout-btn { background: #ff4757; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="logo">
+            <h2 style="color: orange; margin:0;">PiyariDukan <span style="color: white; font-size: 14px;">Orders Panel</span></h2>
+        </div>
+        <div class="nav-icons">
+            <a href="admin.html" style="color: white; margin-left: 20px; text-decoration: none; font-size: 14px;">Back to Dashboard</a>
+            <button class="logout-btn" onclick="logoutAdmin()">Logout</button>
+        </div>
+    </div>
+
+    <div class="admin-actions" style="background: #e9ecef; padding: 15px; display: flex; gap: 15px; justify-content: center;">
+        <button onclick="window.location.href='admin.html'" style="background: #4CAF50; color: white; border: none; padding: 10px 25px; border-radius: 5px; cursor: pointer; font-weight: bold;">Main Dashboard</button>
+        <button onclick="window.location.href='admin-products.html'" style="background: #4CAF50; color: white; border: none; padding: 10px 25px; border-radius: 5px; cursor: pointer; font-weight: bold;">📦 Manage Products</button>
+    </div>
+
+    <div class="admin-table-container">
+        <h3 style="text-align: center; color: #333; margin-bottom: 20px; font-size: 24px;">موصول شدہ آرڈرز کی فہرست</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>تاریخ / ID</th>
+                    <th>کسٹمر کی تفصیلات</th>
+                    <th>کل رقم</th>
+                    <th>آرڈر اسٹیٹس</th>
+                    <th>طریقہ ادائیگی</th>
+                    <th>کنٹرول</th>
+                </tr>
+            </thead>
+            <tbody id="orderList">
+                <tr><td colspan="6" style="text-align:center; padding:40px;">آرڈرز لوڈ ہو رہے ہیں، براہ کرم انتظار کریں...</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-database-compat.js"></script>
+
+    <!-- اہم فائلوں کے لنکس -->
+    <script src="065168165035160351/app.js"></script>
+    <script src="065168165035160351/admin.js"></script>
+
+<script>
+    // 1. ڈیٹا بیس کنکشن
+    const db = window.database || firebase.database();
+
+    // 2. آرڈر مکمل کرنے کا فنکشن (Update Status)
+    window.markOrderCompleted = function(orderKey) {
+        if (!orderKey) return;
+        if (confirm("کیا آپ اس آرڈر کو مکمل (Completed) قرار دینا چاہتے ہیں؟")) {
+            db.ref('orders/' + orderKey).update({
+                status: "Completed"
+            })
+            .then(() => alert("✅ آرڈر کامیابی سے اپ ڈیٹ ہو گیا!"))
+            .catch(err => alert("❌ غلطی: " + err.message));
+        }
+    };
+
+    // 3. آرڈر ڈیلیٹ کرنے کا فنکشن
+    window.deleteOrder = function(orderKey) {
+        if (!orderKey) return;
+        if (confirm("آگاہی: کیا آپ واقعی یہ آرڈر ڈیلیٹ کرنا چاہتے ہیں؟ یہ عمل واپس نہیں ہو سکے گا۔")) {
+            db.ref('orders/' + orderKey).remove()
+            .then(() => alert("🗑️ آرڈر کامیابی سے ڈیلیٹ ہو گیا!"))
+            .catch(err => alert("❌ غلطی: " + err.message));
+        }
+    };
+
+    // 4. آرڈرز دکھانے کا مین فنکشن
+    function displayAdminOrders() {
+        const list = document.getElementById("orderList");
+        if (!list) return;
+
+        db.ref('orders').on('value', (snapshot) => {
+            const data = snapshot.val();
+            list.innerHTML = "";
+
+            if (data) {
+                // نئے آرڈرز اوپر دکھانے کے لیے reverse
+                Object.keys(data).reverse().forEach(key => {
+                    const order = data[key];
+                    const isCompleted = order.status === "Completed";
+                    
+                    // ادائیگی کا طریقہ حاصل کریں (app.js کے مطابق)
+                    const pMethod = order.paymentMethod || order.method || 'COD';
+                    
+                    // آرڈر کے آئٹمز کی مختصر تفصیل
+                    const itemsBrief = order.items ? order.items.map(i => `${i.name} (x${i.qty})`).join(', ') : 'No items';
+
+                    list.innerHTML += `
+                        <tr>
+                            <td>
+                                <span class="order-id">${order.orderId || 'N/A'}</span><br>
+                                <small style="color: #999;">${order.timestamp ? new Date(order.timestamp).toLocaleString('en-GB') : ''}</small>
+                            </td>
+                            <td class="customer-info">
+                                <strong>${order.customerName}</strong><br>
+                                <span>📞 ${order.customerPhone}</span><br>
+                                <small style="color:#777;">📍 ${order.customerAddress}</small>
+                            </td>
+                            <td>
+                                <strong style="color: #2c3e50;">Rs. ${order.total}</strong><br>
+                                <small>(Shipping: ${order.shipping || '0'})</small>
+                            </td>
+                            <td>
+                                <span class="status-badge ${isCompleted ? 'completed' : 'pending'}">
+                                    ${order.status || 'Pending'}
+                                </span>
+                            </td>
+                            <td>
+                                <span class="pay-method">${pMethod}</span>
+                            </td>
+                            <td>
+                                <div style="display: flex; flex-direction: column; gap: 5px; align-items: center;">
+                                    ${!isCompleted ? 
+                                        `<button onclick="markOrderCompleted('${key}')" class="action-btn btn-complete">Mark Done</button>` : 
+                                        `<span style="color:green; font-weight:bold; font-size:12px;">✅ Completed</span>`
+                                    }
+                                    <button onclick="deleteOrder('${key}')" class="action-btn btn-delete">Delete</button>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                });
+            } else {
+                list.innerHTML = "<tr><td colspan='6' style='padding:30px;'>فلحال کوئی آرڈر موجود نہیں ہے۔</td></tr>";
+            }
+        });
+    }
+
+    // پیج لوڈ ہوتے ہی آرڈرز دکھائیں
+    window.onload = displayAdminOrders;
+</script>
+</body>
+</html>

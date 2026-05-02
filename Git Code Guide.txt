@@ -1,0 +1,204 @@
+git remote add origin https://github.com/yourusername/your-repository.git
+
+git remote -v
+
+git add .
+
+git commit -m "Initial upload of PiyariDukan"
+
+git push
+
+git push -u origin master
+
+
+
+
+
+
+
+
+
+
+
+Step 1: Generate your Personal Access Token (PAT)
+Go to your GitHub Settings (click your profile picture in the top right corner of GitHub).
+
+Scroll down the left sidebar and click Developer settings.
+
+Click Personal access tokens → Tokens (classic).
+
+Click Generate new token → Generate new token (classic).
+
+Note: Give it a name like "VS Code Store".
+
+Expiration: Set it to 90 days or "No expiration" (if you're careful).
+
+Scopes (Crucial): Check the box for repo (this gives the token permission to upload code).
+
+Scroll to the bottom and click Generate token.
+
+COPY THE TOKEN IMMEDIATELY. You will never see it again once you leave the page.
+
+
+
+
+
+
+
+Step 2: Use the Token in your Terminal
+Go back to your VS Code terminal and try to push again. When it asks for your credentials:
+
+Username: Type ayazandsonstraders
+
+Password: PASTE the Token you just copied.
+
+Note: In the terminal, you won't see any dots or characters while pasting the password. It will look like nothing is happening, but it is! Just paste it and hit Enter.
+
+
+
+
+
+Step 3: Make VS Code "Remember" You
+To avoid doing this every single time, run this command in your terminal right after you successfully push:
+
+Bash
+git config --global credential.helper store
+This tells Git to save your token in a local file so you won't have to paste it again for this workspace.
+
+
+
+
+
+Why did this happen?
+GitHub requires this token because it is much more secure than a password. If someone steals your password, they have your whole account; if someone steals a token, you can just delete that one token without changing your password.
+
+Try this now:
+Generate the token.
+
+Run git push origin main.
+
+Paste the token when prompted.
+
+
+
+
+
+1. Clear the "Failed" Cache
+Sometimes the terminal gets stuck on the old, failed login attempt. Run this to clear it:
+
+Bash
+git config --local --unset credential.helper
+2. The Push & Paste
+Now, try to push again. Be very careful with the "Password" step:
+
+Type: git push origin main and hit Enter.
+
+Username: Type ayazandsonstraders and hit Enter.
+
+Password: Paste your Personal Access Token.
+
+CRITICAL: The terminal will not show any characters (no stars, no dots) when you paste. It will look empty. Just paste it once and hit Enter.
+
+
+
+
+3. Alternative: Use the "Token URL" (Fastest Fix)
+If the prompt above keeps failing, you can force Git to use the token by putting it directly into the remote URL. Replace YOUR_TOKEN_HERE with the actual token you copied:
+
+Bash
+git remote set-url origin https://YOUR_TOKEN_HERE@github.com/ayazandsonstraders/love2cart.git
+Now, try to push:
+
+Bash
+git push origin main
+It should go through immediately without asking for a username or password.
+
+
+
+
+
+4. How to confirm it worked
+Once the command runs, look for this output in your terminal:
+
+Plaintext
+To https://github.com/ayazandsonstraders/love2cart.git
+ * [new branch]      main -> main
+Why this is better for Codespaces:
+When using the "Token URL" method (Step 3), the authentication is "baked in" to the workspace. This is perfect for the environment you are in because it bypasses the need for the pop-up login window which sometimes doesn't work correctly in cloud-based terminals.
+
+
+
+
+
+1. The "Local Save" (VS Code)
+While you are typing, simply press Ctrl + S (Windows) or Cmd + S (Mac).
+
+This saves the file to your computer's folder.
+
+Warning: This does not send it to GitHub yet.
+
+
+
+2. The "Terminal Upload" (To GitHub)
+Open the terminal inside VS Code by pressing Ctrl + `  (backtick) or going to Terminal > New Terminal. Run these four commands in order:
+
+Step A: Check Status
+Bash
+git status
+
+This shows you which files you have changed (they will appear in red).
+
+Step B: Stage the files
+Bash
+git add .
+
+The . means "add everything." This prepares your local saves to be uploaded.
+
+Step C: Commit (The "Save Point")
+Bash
+git commit -m "Added product card and styling"
+
+This wraps your changes into a package with a description.
+
+Step D: Push (The Upload)
+Bash
+git push origin main
+
+This sends the package to your GitHub repository.
+
+
+3. How to "Download" updates from GitHub
+If you ever edit code directly on the GitHub website (or work from a different computer), you need to bring those changes back down to your folder:
+
+Bash
+git pull origin main
+
+
+4. Key Terminal Shortcuts for your Workflow
+
+Command             What it does
+
+pwd	                Print Working Directory: Checks 
+                    which folder your terminal is 
+                    currently looking at.
+
+git log --oneline	Shows a quick list of your 
+                    previous "save points" (commits).
+
+git branch	        Confirms you are on the main branch.
+
+
+
+
+5. Pro-Tip: Avoid "Merge Conflicts"
+Before you start a new coding session, always run git pull origin main. This ensures your computer has the absolute latest version of the code before you start making new changes. This prevents errors when you try to upload later.
+
+Since you are using GitHub Pages, remember that every time you finish the git push command, your website will automatically update within about 60 seconds.
+
+
+
+
+
+
+
+
